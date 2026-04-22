@@ -1,0 +1,36 @@
+Scripts-Uebersicht — Smart Ticket Helper
+========================================
+
+step1_extract.py
+  Liest alle relevanten Tickets aus der OTOBO-MySQL-Datenbank und bereitet
+  den Text fuer die Vektorisierung vor. HR-Queues und System-Auto-Replies
+  werden ausgeschlossen, jeder Article-Body wird bereinigt (Disclaimer,
+  Forward-Header, Zitat-Zeilen). Am Ende landet ein JSON mit ca. 9000-10000
+  Tickets, jeweils mit zusammengefuehrtem Text aus Titel und allen Articles.
+
+step1_validation_pool.py
+  Zieht eine Stichprobe von ca. 100 Tickets aus dem Extrakt heraus und
+  speichert sie separat. Diese Tickets werden in Schritt 2 beim Embedding
+  uebersprungen und dienen spaeter dazu, manuell zu pruefen ob die Suche
+  sinnvolle Treffer zurueckliefert (Qualitaetskontrolle).
+
+step2_vectorize.py
+  Nimmt den Extrakt aus Schritt 1 und berechnet fuer jedes Ticket einen
+  Embedding-Vektor mit BGE-M3 (via Ollama). Die Vektoren werden zusammen
+  mit den Ticket-Metadaten in PostgreSQL gespeichert. Danach wird ein
+  HNSW-Index angelegt, der spaeter die schnelle Aehnlichkeitssuche
+  im Backend ermoeglicht. Enthalt auch eine Wiederaufnahme-Logik, falls
+  der Prozess zwischendurch unterbrochen wird.
+
+embed_bge_m3.py
+  Berechnet BGE-M3 Embeddings fuer die 30 Testtickets der Modell-Evaluation.
+  Wird nur einmal ausgefuehrt, um die Vektoren fuer den Vergleich mit Arctic
+  Embed 2.0 zu erzeugen. Wegen einem NaN-Bug auf der Quadro T1000 wird
+  CPU-Inferenz erzwungen (num_gpu=0).
+
+cosine_eval.py
+  Vergleicht BGE-M3 und Snowflake Arctic Embed 2.0 anhand von 4 vordefinierten
+  Testqueries. Fuer jede Query berechnet das Script die Cosine Similarity
+  gegen alle 30 Testtickets und prueft, ob die vorher festgelegten Treffer
+  in den Top 3 landen (Soll/Ist-Vergleich). Das Ergebnis fliesst in die
+  Modellentscheidung fuer die Pipeline ein.

@@ -23,36 +23,44 @@
   <!-- === NAVBAR (Grid-Zeile 1) === -->
   <nav class="sth-navbar d-flex align-items-center px-3 gap-2"
        style="background:var(--testex-blue);">
-    <img src="/static/img/TESTEX_Logo_RGB.svg" height="28" alt="TESTEX"
-         onerror="this.style.display='none'">
-    <span class="text-white fw-semibold small ms-1">Smart Ticket Helper</span>
+    <div style="width:36px; height:36px; background:white; overflow:hidden; flex-shrink:0;
+                display:flex; align-items:center; justify-content:center;">
+      <img src="/static/img/TESTEX_Logo_RGB.svg" height="56" alt="TESTEX"
+           onerror="this.style.display='none'">
+    </div>
+    <span class="text-white fw-semibold ms-1" style="font-size:1.4rem;">Smart Ticket Helper</span>
     <div class="ms-auto d-flex gap-2 align-items-center">
       <button class="btn btn-sm btn-outline-light" x-show="hasSearched"
               @click="clear()">Open Search Spotlight</button>
       <a :href="otoboBaseUrl" target="_blank"
          class="btn btn-sm btn-outline-light">OTOBO ↗</a>
-      <span class="nav-placeholder text-white-50 small">Settings</span>
-      <span class="nav-placeholder text-white-50 small">User</span>
-      <button class="btn btn-sm text-white-50" @click="logout()">Logout</button>
+      <button class="btn btn-sm btn-outline-light nav-placeholder" disabled>Settings</button>
+      <button class="btn btn-sm btn-outline-light nav-placeholder" disabled>User</button>
+      <button class="btn btn-sm btn-logout" @click="logout()">Logout</button>
     </div>
   </nav>
 
   <!-- === CONTENT WRAPPER (Grid-Zeile 2) ===
        Spotlight + Split-View teilen sich diese eine Grid-Zelle. -->
-  <div style="overflow:hidden; position:relative;">
+  <div class="sth-content">
 
     <!-- SPOTLIGHT (!hasSearched) -->
-    <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;"
-         x-show="!hasSearched">
+    <div class="sth-spotlight" x-show="!hasSearched">
       <div class="bg-white rounded shadow-sm p-4" style="width:min(760px, 90vw);">
         <div style="height:3px; background:var(--testex-blue); border-radius:2px; margin-bottom:16px;"></div>
         <h4 class="text-center mb-1">Search Support Tickets</h4>
         <p class="text-center text-muted small mb-3">
           Enter a description of your issue to find similar resolved tickets</p>
         <textarea class="form-control mb-1" rows="3" x-model="query"
-          @keydown.enter.prevent="search()"
+          style="max-height:400px; resize:vertical;"
+          @keydown.enter="if (!$event.shiftKey) { $event.preventDefault(); search(); }"
           placeholder="Describe your issue in natural language..."></textarea>
-        <div class="text-muted mb-2" style="font-size:11px;">Supports DE · EN · ZH</div>
+        <div style="display:flex; justify-content:space-between; align-items:center;" class="mb-2">
+          <span class="text-muted" style="font-size:11px;">Supports DE · EN · ZH</span>
+          <span style="font-size:11px; color:#888;">
+            <span :style="query.length > 2000 ? 'color:red;' : ''" x-text="query.length"></span> / 2000
+          </span>
+        </div>
         <div style="display:flex; justify-content:center;">
           <button class="btn btn-primary px-4 fw-bold"
                   style="background:var(--testex-blue); border-color:var(--testex-blue);"
@@ -78,10 +86,15 @@
 
         <!-- Kompakte Suchleiste -->
         <div class="p-2 border-bottom bg-light flex-shrink-0">
-          <textarea class="form-control" style="min-height:56px; max-height:120px; resize:vertical;"
-            x-model="query" @keydown.enter.prevent="search()"
+          <textarea class="form-control" style="min-height:80px; max-height:220px; resize:vertical;"
+            x-model="query" @keydown.enter="if (!$event.shiftKey) { $event.preventDefault(); search(); }"
             placeholder="Search tickets..."></textarea>
-          <div class="text-muted mt-1 mb-1" style="font-size:10px;">Press Enter or click Search</div>
+          <div style="display:flex; justify-content:space-between; align-items:center;" class="mt-1 mb-1">
+            <span class="text-muted" style="font-size:10px;">Press Enter or click Search</span>
+            <span style="font-size:11px; color:#888;">
+              <span :style="query.length > 2000 ? 'color:red;' : ''" x-text="query.length"></span> / 2000
+            </span>
+          </div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <button class="btn btn-sm text-muted p-0" @click="clear()">✕ Clear</button>
             <button class="btn btn-sm btn-primary" @click="search()"
@@ -105,11 +118,12 @@
         </ul>
 
         <!-- Ergebnisbereich -->
-        <div class="overflow-auto flex-grow-1">
+        <div class="overflow-auto flex-grow-1" style="display:flex; flex-direction:column;">
 
           <!-- Loading: CSS-Loader l4 -->
-          <div style="display:flex; justify-content:center; padding:1.5rem;" x-show="loading">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:0.5rem; margin:auto; padding:1.5rem 0;" x-show="loading">
             <div class="loader"></div>
+            <div style="font-size:14px; font-weight:bold; color:var(--testex-green);">Loading...</div>
           </div>
 
           <!-- No-Results Alert -->
@@ -144,12 +158,14 @@
                    :class="{active: selectedTicket?.ticket_id === ticket.ticket_id}"
                    @click="selectedTicket = ticket">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                  <span class="text-muted fw-semibold" style="font-size:11px;">
-                    #<span x-text="ticket.ticket_nr"></span>
-                    <span class="ms-1 px-1 rounded text-white"
+                  <div>
+                    <div class="text-muted fw-semibold" style="font-size:11px;">
+                      #<span x-text="ticket.ticket_nr"></span>
+                    </div>
+                    <span class="px-1 rounded text-white"
                           style="font-size:10px; background:var(--testex-blue);"
                           x-text="ticket.queue"></span>
-                  </span>
+                  </div>
                   <span class="score-badge" :class="badgeClass(ticket.score_pct)"
                         x-text="ticket.score_pct + '%'"></span>
                 </div>
@@ -167,12 +183,14 @@
                    :class="{active: selectedTicket?.ticket_id === ticket.ticket_id}"
                    @click="selectedTicket = ticket">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                  <span class="text-muted fw-semibold" style="font-size:11px;">
-                    #<span x-text="ticket.ticket_nr"></span>
-                    <span class="ms-1 px-1 rounded text-white"
+                  <div>
+                    <div class="text-muted fw-semibold" style="font-size:11px;">
+                      #<span x-text="ticket.ticket_nr"></span>
+                    </div>
+                    <span class="px-1 rounded text-white"
                           style="font-size:10px; background:var(--testex-blue);"
                           x-text="ticket.queue"></span>
-                  </span>
+                  </div>
                   <span class="score-badge" :class="badgeClass(ticket.score_pct)"
                         x-text="ticket.score_pct + '%'"></span>
                 </div>
@@ -214,25 +232,26 @@
 
           <!-- Metadaten-Header -->
           <div class="p-3 bg-white border-bottom">
+            <!-- Zeile 1: Titel links, Score rechts -->
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
               <h6 class="fw-bold mb-0" x-text="selectedTicket?.title"></h6>
-              <a :href="selectedTicket?.otobo_url"
-                 target="_blank"
-                 class="btn btn-sm btn-primary flex-shrink-0 ms-2"
-                 style="background:var(--testex-blue); border-color:var(--testex-blue);">
-                Open in OTOBO ↗</a>
+              <span class="score-badge flex-shrink-0 ms-2" :class="badgeClass(selectedTicket?.score_pct)"
+                    x-text="'Similarity: ' + selectedTicket?.score_pct + '%'"></span>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:1.5rem; font-size:12px;">
+            <!-- Zeile 2: Metadaten -->
+            <div style="display:flex; flex-wrap:wrap; gap:1.5rem; font-size:12px; margin-bottom:10px;">
               <span>Ticket #: <strong x-text="selectedTicket?.ticket_nr"></strong></span>
               <span>Created by: <strong x-text="selectedTicket?.created_by ?? '–'"></strong></span>
               <span>Created on: <strong x-text="selectedTicket?.created_on"></strong></span>
               <span>Queue: <strong x-text="selectedTicket?.queue ?? '–'"></strong></span>
               <span>Branch: <strong x-text="selectedTicket?.branch ?? '–'"></strong></span>
             </div>
-            <div class="mt-2">
-              <span class="score-badge" :class="badgeClass(selectedTicket?.score_pct)"
-                    x-text="'Similarity Score: ' + selectedTicket?.score_pct + '%'"></span>
-            </div>
+            <!-- Zeile 3: Button links -->
+            <a :href="selectedTicket?.otobo_url"
+               target="_blank"
+               class="btn btn-sm"
+               style="background:var(--testex-green); border-color:var(--testex-green); color:white;">
+              Open in OTOBO ↗</a>
           </div>
 
           <!-- Ticket-Inhalt -->

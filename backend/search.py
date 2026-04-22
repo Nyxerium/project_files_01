@@ -16,7 +16,7 @@ logger = logging.getLogger("search")
 OTOBO_URL_PREFIX = "https://ticket.testex.com/otobo/index.pl?Action=AgentTicketZoom;TicketID="
 
 # Länge des Vorschautexts, der an das Frontend gesendet wird
-PREVIEW_LENGTH = 120
+PREVIEW_LENGTH = 140
 
 
 class SearchRequest(BaseModel):
@@ -48,7 +48,8 @@ class SearchResponse(BaseModel):
 def get_embedding(text: str) -> list:
 	try:
 		client = Client(host=OLLAMA_URL)
-		response = client.embed(model=EMBEDDING_MODEL, input=text)
+		# num_gpu=0: CPU-Inferenz erzwingen — verhindert NaN-Bug auf Quadro T1000
+		response = client.embed(model=EMBEDDING_MODEL, input=text, options={"num_gpu": 0})
 		return response["embeddings"][0]
 	except Exception as error:
 		logger.error("Ollama call failed: %s", error)
@@ -67,6 +68,8 @@ def query_similar_tickets(query_vector: list) -> list:
 				ticket_number,
 				title,
 				queue_name,
+				branch,
+				customer_id,
 				create_time,
 				combined_text,
 				embedding <=> %s::vector AS distance
@@ -104,6 +107,8 @@ def build_ticket_result(row: dict, pct: int) -> TicketResult:
 		title=row["title"],
 		queue=row["queue_name"],
 		created_on=row["create_time"].isoformat(),
+		created_by=row.get("customer_id"),
+		branch=row.get("branch"),
 		score_pct=pct,
 		otobo_url=OTOBO_URL_PREFIX + str(row["ticket_id"]),
 		preview=combined[:PREVIEW_LENGTH],

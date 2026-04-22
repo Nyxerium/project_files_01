@@ -54,3 +54,4 @@ MSG_TOKEN_INVALID = "Token is invalid or has expired."
 MSG_SERVICE_UNAVAILABLE = "Search service temporarily unavailable."
 MSG_QUERY_INVALID = "Query is empty or too long."
 MSG_UNEXPECTED = "An unexpected error occurred. Please try again."
+

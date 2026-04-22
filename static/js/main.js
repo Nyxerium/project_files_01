@@ -52,6 +52,18 @@ document.addEventListener("alpine:init", () => {
     // Suche: POST /api/search
     async search() {
       if (!this.query.trim()) return;
+
+      // Client-seitige Validierung vor dem Request
+      if (this.query.length > 2000) {
+        this.searchError   = "Input too long. Max: 2000 characters.";
+        this.hasSearched   = true;
+        this.noMatch       = false;
+        this.topResults    = [];
+        this.moreResults   = [];
+        this.selectedTicket = null;
+        return;
+      }
+
       this.loading     = true;
       this.searchError = null;
       this.noMatch     = false;
@@ -68,8 +80,11 @@ document.addEventListener("alpine:init", () => {
         });
 
         if (res.status === 401) { this.logout(); return; }
+        if (res.status === 422) {
+          this.searchError = "Input too long. Max: 2000 characters."; return;
+        }
         if (res.status === 503) {
-          this.searchError = "Service temporarily unavailable."; return;
+          this.searchError = "Service temporarily unavailable. Please try again later."; return;
         }
 
         const data = await res.json();
@@ -88,11 +103,11 @@ document.addEventListener("alpine:init", () => {
       }
     },
 
-    // Score Badge Klasse (Schwellenwert: nur >= 55% werden ausgegeben)
+    // Score Badge Klasse
     badgeClass(pct) {
-      if (pct >= 80) return "score-high";   // Grün
-      if (pct >= 65) return "score-mid";    // Orange
-      return "score-low";                   // Grau (55–64%)
+      if (pct >= 75) return "score-fuchsia";  // Fuchsia
+      if (pct >= 71) return "score-yellow";   // Gelb
+      return "score-grey";                    // Grau (55–70%)
     },
 
     // Clear: zurück zur Spotlight-Ansicht

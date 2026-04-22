@@ -26,12 +26,16 @@
 
     <!-- === Linkes Panel: Branding (700px, ab lg-Breakpoint sichtbar) === -->
     <div class="d-none d-lg-flex flex-column p-4"
-         style="width:700px; flex-shrink:0; background:var(--testex-blue);">
+         style="width:700px; flex-shrink:0; background:var(--testex-blue); border-right:5px solid var(--testex-green);">
 
-      <!-- Logo oben -->
-      <div class="mb-auto d-flex align-items-center gap-2">
-        <img src="/static/img/TESTEX_Logo_RGB.svg" width="250" height="250" alt="TESTEX"
-             onerror="this.style.display='none'">
+      <!-- Logo oben: weisse Box zentriert, Logo darin zentriert -->
+      <div class="mb-auto" style="display:flex; justify-content:center;">
+        <div style="width:160px; height:160px; background:white; overflow:hidden;
+                    display:flex; align-items:center; justify-content:center;
+                    border:3px solid var(--testex-green);">
+          <img src="/static/img/TESTEX_Logo_RGB.svg" width="224" height="224" alt="TESTEX"
+               onerror="this.style.display='none'">
+        </div>
       </div>
 
       <!-- Haupttext zentriert -->
