@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Ticket Helper — TESTEX</title>
+  <!-- 1. Bootstrap 5.3.8 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet" crossorigin="anonymous">
+  <!-- 2. TESTEX Custom CSS (nach Bootstrap — Overrides greifen so) -->
+  <link rel="stylesheet" href="/static/css/custom.css">
+  <!-- 3. Alpine.js (defer: nach DOM geladen, zwingend) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+  <!-- 4. Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+          crossorigin="anonymous"></script>
+  <!-- 5. login.js — definiert loginApp() bevor Alpine x-data verarbeitet -->
+  <script src="/static/js/login.js"></script>
+</head>
+
+<!-- style="display:block" überschreibt das CSS-Grid aus custom.css (das ist für app.html).
+     x-data="loginApp()" ruft die Funktion aus login.js auf. -->
+<body x-cloak x-data="loginApp()" style="display:block; height:auto; overflow:auto;">
+
+  <div class="d-flex vh-100">
+
+    <!-- === Linkes Panel: Branding (700px, ab lg-Breakpoint sichtbar) === -->
+    <div class="d-none d-lg-flex flex-column p-4"
+         style="width:700px; flex-shrink:0; background:var(--testex-blue);">
+
+      <!-- Logo oben -->
+      <div class="mb-auto d-flex align-items-center gap-2">
+        <img src="/static/img/TESTEX_Logo_RGB.svg" width="250" height="250" alt="TESTEX"
+             onerror="this.style.display='none'">
+      </div>
+
+      <!-- Haupttext zentriert -->
+      <div class="my-auto">
+        <!-- Grüner Akzentstreifen -->
+        <div style="width:22px; height:3px; background:var(--testex-green); margin-bottom:12px;"></div>
+        <h2 class="fw-bold text-white">Smart Ticket<br>Helper</h2>
+        <p class="text-white-50 fst-italic small">sustainably shaping the future</p>
+        <hr style="opacity:.18; width:80px; border-color:white;">
+        <ul class="list-unstyled small text-white-50">
+          <li>• Semantic search over 17,000+ support tickets</li>
+          <li>• Multilingual: German · English · Chinese</li>
+          <li>• Top 3 results ranked by similarity score</li>
+          <li>• Direct link to every ticket in OTOBO</li>
+        </ul>
+      </div>
+
+      <!-- Footer unten -->
+      <p class="text-white-50 mt-auto" style="font-size:10px;">
+        TESTEX AG · Internal use only · 2026</p>
+    </div>
+
+    <!-- === Rechtes Panel: Login-Formular === -->
+    <div class="flex-grow-1 d-flex align-items-center justify-content-center bg-white">
+      <div style="width:380px;">
+
+        <h3 class="fw-bold mb-1">Sign in</h3>
+        <!-- Blauer Akzentstreifen -->
+        <div style="width:20px; height:3px; background:var(--testex-blue); margin-bottom:6px;"></div>
+        <p class="text-muted small mb-4">Access your support search tool</p>
+
+        <!-- Username -->
+        <label class="form-label fw-bold"
+               style="font-size:10px; letter-spacing:.07em;">USERNAME</label>
+        <input type="text" class="form-control mb-3"
+               :class="{'is-invalid': errorType === 'cred'}"
+               x-model="username"
+               placeholder="OTOBO username"
+               @keydown.enter="login()">
+
+        <!-- Password -->
+        <label class="form-label fw-bold"
+               style="font-size:10px; letter-spacing:.07em;">PASSWORD</label>
+        <input type="password" class="form-control"
+               x-model="password"
+               placeholder="Password"
+               @keydown.enter="login()">
+
+        <!-- Sign In Button mit CSS-Loader -->
+        <button class="btn btn-primary w-100 fw-bold mt-3"
+                style="height:48px; background:var(--testex-blue); border-color:var(--testex-blue);"
+                @click="login()" :disabled="loading">
+          <span x-show="!loading">SIGN IN</span>
+          <!-- CSS-Loader aus custom.css (l4 Animation) -->
+          <div class="loader" style="width:20px; height:20px; margin:auto;"
+               x-show="loading"></div>
+        </button>
+
+        <p class="text-muted mt-2" style="font-size:11px;">
+          Enter your credentials to continue.</p>
+
+        <!-- Error Alert: TESTEX Orange -->
+        <div class="alert-testex p-2 mt-3"
+             x-cloak x-show="loginError" x-transition>
+          <div style="width:22px; height:22px; flex-shrink:0; background:var(--testex-orange);
+               border-radius:3px; display:flex; align-items:center;
+               justify-content:center; font-weight:bold; color:white;">!</div>
+          <div class="fw-bold small" x-text="loginError"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

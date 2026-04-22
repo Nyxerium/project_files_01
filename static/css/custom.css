@@ -1,0 +1,105 @@
+/* x-cloak Reset */
+[x-cloak] { display: none !important; }
+
+/* TESTEX Farbpalette (offiziell, Styleguide 2024) */
+:root {
+  --testex-blue:    #4982CF;   /* Primär */
+  --testex-green:   #67B346;   /* Primär */
+  --testex-black:   #000000;   /* Primär */
+  --testex-orange:  #DA9A22;   /* Sekundär */
+  --testex-fuchsia: #BF0050;   /* Sekundär — reserviert */
+  --testex-magenta: #7B0077;   /* Sekundär — reserviert */
+  --font-main: "Arial Unicode MS", Arial, sans-serif;
+  /* Layout */
+  --navbar-height:  48px;
+  --panel-left-min: 380px;
+  --panel-left-max: 540px;
+}
+
+/* CSS Grid Layout (body = 2 Zeilen: Navbar + Content)
+   Gilt für app.html — login.html überschreibt mit style="display:block" */
+body {
+  display: grid;
+  grid-template-rows: var(--navbar-height) 1fr;
+  height: 100vh;
+  overflow: hidden;
+  font-family: var(--font-main);
+}
+
+/* Split-View Grid: linkes Panel (380–540px) + rechtes Panel (Rest) */
+.sth-main {
+  display: grid;
+  grid-template-columns: clamp(var(--panel-left-min), var(--panel-left-max), var(--panel-left-max)) 1fr;
+  overflow: hidden;
+}
+
+.sth-panel-left  { overflow-y: auto; border-right: 1px solid #e0e0e0; }
+.sth-panel-right { overflow-y: auto; background: #f8f9fa; }
+
+/* Inputs: linker Akzentstreifen */
+.form-control {
+  border-left: 3px solid var(--testex-blue);
+  background: #eef2f8;
+  border-radius: 0;
+}
+.form-control:focus {
+  border-left-color: var(--testex-blue);
+  box-shadow: none;
+  background: #e8eef8;
+}
+.form-control.is-invalid {
+  border-left-color: var(--testex-orange);
+  border-color: #f5c06a;
+  background: #fdf8ec;
+}
+
+/* Alert: TESTEX Orange */
+.alert-testex {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border-left: 4px solid var(--testex-orange);
+  background: #fef9ec;
+  color: #5a3a00;
+  border-radius: 0 4px 4px 0;
+}
+
+/* Ticket-Card in Ergebnisliste */
+.ticket-card {
+  border-left: 3px solid transparent;
+  cursor: pointer;
+}
+.ticket-card:hover { background: #f0f4ff; }
+.ticket-card.active {
+  background: #eef3ff;
+  border-left-color: var(--testex-blue);
+}
+
+/* Score Badge */
+.score-badge { font-size: 10px; font-weight: 700; padding: 2px 7px;
+               border-radius: 12px; color: white; }
+.score-high  { background: var(--testex-green);  }  /* >= 80% */
+.score-mid   { background: var(--testex-orange); }  /* 65–79% */
+.score-low   { background: #888888; }               /* 55–64% */
+
+/* Ticket-Inhalt: pre-wrap für combined_text */
+.ticket-body { white-space: pre-wrap; font-size: 13px; }
+
+/* Loading Animation: css-loaders.com/moving/#l4 */
+.loader {
+  width: 40px; height: 40px;
+  --c: no-repeat linear-gradient(var(--testex-blue) 0 0);
+  background: var(--c) 0% 50%, var(--c) 50% 50%, var(--c) 100% 50%;
+  background-size: 20% 100%;
+  animation: l4 1s infinite linear;
+}
+@keyframes l4 {
+  0%   { background-size: 20% 100%, 20% 100%, 20% 100% }
+  33%  { background-size: 20% 10%,  20% 100%, 20% 100% }
+  50%  { background-size: 20% 100%, 20% 10%,  20% 100% }
+  66%  { background-size: 20% 100%, 20% 100%, 20% 10%  }
+  100% { background-size: 20% 100%, 20% 100%, 20% 100% }
+}
+
+/* Nav Placeholder (Settings/User — PoC deaktiviert) */
+.nav-placeholder { opacity: 0.4; cursor: not-allowed; }
