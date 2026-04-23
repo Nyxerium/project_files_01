@@ -9,14 +9,24 @@
 #   3. NaN-Werte im Output pruefen (als Fehler markieren, nicht abspeichern)
 #   4. Ergebnis nach results/eval_bge_m3.json schreiben
 
+import os
 import time, json, requests
+from pathlib import Path
 from datetime import datetime
+from dotenv import load_dotenv
 
-MODEL = "bge-m3"
-BASE = "/home/mathias/Base/Modell Evaluation"
-ENDPOINT = "http://localhost:11434/api/embed"
+# .env im Projektroot laden (3 Ebenen hoch)
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+load_dotenv(PROJECT_ROOT / ".env")
 
-with open(f"{BASE}/data/ap09_test_tickets.json", encoding="utf-8") as f:
+MODEL = os.environ.get("EMBEDDING_MODEL", "bge-m3")
+BASE = Path(os.environ.get("EVAL_OUTPUT_DIR") or Path(__file__).resolve().parent / "output").resolve()
+(BASE / "data").mkdir(parents=True, exist_ok=True)
+(BASE / "results").mkdir(parents=True, exist_ok=True)
+
+ENDPOINT = os.environ.get("OLLAMA_URL", "http://localhost:11434").rstrip("/") + "/api/embed"
+
+with open(BASE / "data" / "ap09_test_tickets.json", encoding="utf-8") as f:
     tickets = json.load(f)["tickets"]
 
 results = []
@@ -65,7 +75,7 @@ avg_time = round(sum(r["time_ms"] for r in results) / len(results), 1)
 min_time = round(min(r["time_ms"] for r in results), 1)
 max_time = round(max(r["time_ms"] for r in results), 1)
 
-with open(f"{BASE}/results/eval_bge_m3.json", "w", encoding="utf-8") as f:
+with open(str(BASE / "results" / "eval_bge_m3.json"), "w", encoding="utf-8") as f:
     json.dump({
         "model":            MODEL,
         "timestamp":        datetime.now().isoformat(),

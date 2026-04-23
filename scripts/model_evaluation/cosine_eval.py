@@ -9,10 +9,22 @@
 #   3. Top-5 pro Modell ausgeben, Recall gegenueber den Erwartungen berechnen
 #   4. Ergebnis nach results/ap09_cosine_results.json schreiben
 
+import os
 import json, numpy as np, requests, ollama
+from pathlib import Path
 from datetime import datetime
+from dotenv import load_dotenv
 
-BASE = "/home/mathias/Base/Modell Evaluation"
+# .env im Projektroot laden (3 Ebenen hoch)
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+load_dotenv(PROJECT_ROOT / ".env")
+
+BASE = Path(os.environ.get("EVAL_OUTPUT_DIR") or Path(__file__).resolve().parent / "output").resolve()
+(BASE / "data").mkdir(parents=True, exist_ok=True)
+(BASE / "results").mkdir(parents=True, exist_ok=True)
+
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434").rstrip("/")
+
 # Arctic benoetigt diesen Prefix fuer Query-Embeddings (Hersteller-Empfehlung).
 # Fuer Dokument-Embeddings (die Tickets) wird der Prefix nicht verwendet.
 ARCTIC_PREFIX = "Represent this sentence for searching relevant passages: "
@@ -28,7 +40,7 @@ def cosine_sim(a, b):
 
 def embed_bge(text):
     # BGE-M3 via CPU (Workaround wegen NaN-Bug auf Quadro T1000)
-    resp = requests.post("http://localhost:11434/api/embed", json={
+    resp = requests.post(f"{OLLAMA_URL}/api/embed", json={
         "model": "bge-m3",
         "input": text,
         "options": {"num_gpu": 0},
@@ -42,13 +54,13 @@ def embed_arctic(text):
     return resp["embeddings"][0]
 
 
-with open(f"{BASE}/data/ap09_test_queries.json", encoding="utf-8") as f:
+with open(str(BASE / "data" / "ap09_test_queries.json"), encoding="utf-8") as f:
     queries = json.load(f)["queries"]
 
-with open(f"{BASE}/results/eval_bge_m3.json", encoding="utf-8") as f:
+with open(str(BASE / "results" / "eval_bge_m3.json"), encoding="utf-8") as f:
     bge_data = json.load(f)["results"]
 
-with open(f"{BASE}/results/eval_snowflake_arctic.json", encoding="utf-8") as f:
+with open(str(BASE / "results" / "eval_snowflake_arctic.json"), encoding="utf-8") as f:
     arctic_data = json.load(f)["results"]
 
 output = {
@@ -133,7 +145,7 @@ output["gesamt"] = {
     "arctic_erwartungen_erf":  sum(1 for q in output["queries"] if q["arctic_erwartung_erf"]),
 }
 
-with open(f"{BASE}/results/ap09_cosine_results.json", "w", encoding="utf-8") as f:
+with open(str(BASE / "results" / "ap09_cosine_results.json"), "w", encoding="utf-8") as f:
     json.dump(output, f, ensure_ascii=False, indent=2)
 
 print(f"\n" + "="*70)

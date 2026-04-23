@@ -14,13 +14,22 @@ import os
 import re
 import json
 import random
+from pathlib import Path
 from datetime import datetime
 from collections import defaultdict, OrderedDict
 from dotenv import load_dotenv
 import mysql.connector
 
-BASE = "/home/mathias/Base/Pipeline"
-load_dotenv(BASE + "/.env") #gesicherte Passwörter damit sie nicht ausgelesen werden
+# .env liegt im Projektroot (3 Ebenen ueber diesem Script).
+# So haben Backend und Scripts EINE gemeinsame Konfigurationsquelle.
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+load_dotenv(PROJECT_ROOT / ".env")
+
+# Output-Ordner aus .env ODER Default: "output" neben diesem Script.
+BASE = Path(os.environ.get("PIPELINE_OUTPUT_DIR") or Path(__file__).resolve().parent / "output").resolve()
+(BASE / "data").mkdir(parents=True, exist_ok=True)
+(BASE / "results").mkdir(parents=True, exist_ok=True)
+(BASE / "docs").mkdir(parents=True, exist_ok=True)
 
 db_config = {
     "host":     os.environ["MYSQL_HOST"],
@@ -140,7 +149,7 @@ try:
     print("  Branch-Feld gefunden:", len(branch_map), "Tickets haben einen Branch-Wert")
 except Exception as e:
     ts = datetime.now().isoformat(timespec="seconds")
-    with open(BASE + "/docs/findings.txt", "a", encoding="utf-8") as f:
+    with open(str(BASE / "docs" / "findings.txt"), "a", encoding="utf-8") as f:
         f.write("[" + ts + "] [SCHEMA] Branch-Feld nicht gefunden: " + str(e) + "\n")
 
 cursor.close()
@@ -215,13 +224,13 @@ for tid, meta in ticket_meta.items():
 stats["final_count"] = len(tickets_clean)
 
 # Ausgabe schreiben
-output_path = BASE + "/data/tickets_clean.json"
+output_path = str(BASE / "data" / "tickets_clean.json")
 with open(output_path, "w", encoding="utf-8") as f:
     json.dump({"meta": stats, "tickets": tickets_clean}, f,
               ensure_ascii=False, indent=2)
 
 # Stats ergaenzen
-stats_path = BASE + "/results/s1_stats.json"
+stats_path = str(BASE / "results" / "s1_stats.json")
 try:
     with open(stats_path, "r", encoding="utf-8") as f:
         existing = json.load(f)

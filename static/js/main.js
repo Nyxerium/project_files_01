@@ -103,6 +103,43 @@ document.addEventListener("alpine:init", () => {
       }
     },
 
+    // KI HINWEIS: Dieser Zusatz wurde mit KI erstellt und reinkopiert.
+    // Aufgrund von Stakeholder- und Agenten-Feedback umgesetzt.
+    // Teilt combined_text in einzelne Article-Blöcke auf — zwei Trennmuster:
+    //
+    // 1. OTOBO-Timestamp-Zeilen (aus Outlook/E-Mail):
+    //    Beispiel: "09.07.2025 13:27 (Europe/Berlin) - Marc Hiltebrand schrieb:"
+    //
+    // 2. Direkte OTOBO-Agenten-Antworten (kein Timestamp, nur Pfeil):
+    //    Muster: Leerzeile + "->" + Zeile beginnt mit Grussformel (Dear/Liebe/Hello/Hallo)
+    //    Beispiel: "\n\n->\nDear Nilgün,"
+    //
+    // Der Lookahead (?=...) stellt sicher dass die Trennzeile selbst erhalten bleibt.
+    splitArticles(text) {
+      if (!text) return [];
+
+      // Schritt 1: Split auf Timestamp-Zeilen
+      let parts = text.split(/(?=\d{2}[./]\d{2}[./]\d{4}\s+\d{2}:\d{2}\s+\([^)]+\)\s+-\s+)/);
+
+      // Schritt 2: Jeden Block nochmals splitten auf "->" + Grussformel
+      const greetingPattern = /\n\n(?=->[\r\n]+(?:Dear|Liebe|Lieber|Hello|Hallo|Hi\b))/i;
+      parts = parts.flatMap(p => p.split(greetingPattern));
+
+      // KI HINWEIS: Dieser Zusatz wurde mit KI erstellt und reinkopiert.
+      // Aufgrund von Stakeholder- und Agenten-Feedback umgesetzt.
+      // Filtert Blöcke die nur aus einem verwaisten Timestamp-Header bestehen —
+      // also Zeilen wie "19/09/2024 15:55 (Europe/Berlin) - Enya wrote:" ohne Inhalt danach.
+      // Entsteht weil die Pipeline ">"-Zitate entfernt aber den Header davor stehen lässt.
+      const timestampOnly = /^\d{2}[./]\d{2}[./]\d{4}\s+\d{2}:\d{2}\s+\([^)]+\)\s+-\s+.+$/;
+      return parts
+        .map(p => p.trim())
+        .filter(p => p.length > 0)
+        .filter(p => {
+          const lines = p.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+          return !(lines.length === 1 && timestampOnly.test(lines[0]));
+        });
+    },
+
     // Score Badge Klasse
     badgeClass(pct) {
       if (pct >= 75) return "score-fuchsia";  // Fuchsia

@@ -56,8 +56,8 @@
           @keydown.enter="if (!$event.shiftKey) { $event.preventDefault(); search(); }"
           placeholder="Describe your issue in natural language..."></textarea>
         <div style="display:flex; justify-content:space-between; align-items:center;" class="mb-2">
-          <span class="text-muted" style="font-size:11px;">Supports DE · EN · ZH</span>
-          <span style="font-size:11px; color:#888;">
+          <span class="text-muted" style="font-size:12px;">Supports DE · EN · ZH</span>
+          <span style="font-size:12px; color:#888;">
             <span :style="query.length > 2000 ? 'color:red;' : ''" x-text="query.length"></span> / 2000
           </span>
         </div>
@@ -90,8 +90,8 @@
             x-model="query" @keydown.enter="if (!$event.shiftKey) { $event.preventDefault(); search(); }"
             placeholder="Search tickets..."></textarea>
           <div style="display:flex; justify-content:space-between; align-items:center;" class="mt-1 mb-1">
-            <span class="text-muted" style="font-size:10px;">Press Enter or click Search</span>
-            <span style="font-size:11px; color:#888;">
+            <span class="text-muted" style="font-size:12px;">Press Enter or click Search</span>
+            <span style="font-size:12px; color:#888;">
               <span :style="query.length > 2000 ? 'color:red;' : ''" x-text="query.length"></span> / 2000
             </span>
           </div>
@@ -104,13 +104,13 @@
         </div>
 
         <!-- Tabs: Top 3 / More Results -->
-        <ul class="nav nav-tabs flex-shrink-0 px-2 pt-1" style="background:white;">
+        <ul class="nav nav-tabs flex-shrink-0 px-2 pt-1" style="background:#f8f9fa;">
           <li class="nav-item">
-            <button class="nav-link py-1" :class="{active: activeTab==='top'}"
+            <button class="nav-link py-1 fw-bold sth-tab" :class="{active: activeTab==='top'}"
                     @click="activeTab='top'">Top 3</button>
           </li>
           <li class="nav-item">
-            <button class="nav-link py-1" :class="{active: activeTab==='more'}"
+            <button class="nav-link py-1 fw-bold sth-tab" :class="{active: activeTab==='more'}"
                     :disabled="moreResults.length === 0"
                     @click="activeTab='more'">
               More Results (<span x-text="moreResults.length"></span>)</button>
@@ -123,7 +123,7 @@
           <!-- Loading: CSS-Loader l4 -->
           <div style="display:flex; flex-direction:column; align-items:center; gap:0.5rem; margin:auto; padding:1.5rem 0;" x-show="loading">
             <div class="loader"></div>
-            <div style="font-size:14px; font-weight:bold; color:var(--testex-green);">Loading...</div>
+            <div style="font-size:14px; font-weight:bold; color:var(--testex-green);">Loading</div>
           </div>
 
           <!-- No-Results Alert -->
@@ -135,7 +135,7 @@
                  color:white; font-weight:bold;">!</div>
             <div>
               <div class="fw-bold small">No matching tickets found.</div>
-              <div style="font-size:11px;">
+              <div style="font-size:12px;">
                 Similarity below threshold — try rephrasing your query.</div>
             </div>
           </div>
@@ -159,18 +159,18 @@
                    @click="selectedTicket = ticket">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start;">
                   <div>
-                    <div class="text-muted fw-semibold" style="font-size:11px;">
+                    <div class="text-muted fw-semibold" style="font-size:12px;">
                       #<span x-text="ticket.ticket_nr"></span>
                     </div>
                     <span class="px-1 rounded text-white"
-                          style="font-size:10px; background:var(--testex-blue);"
+                          style="font-size:12px; background:var(--testex-blue);"
                           x-text="ticket.queue"></span>
                   </div>
                   <span class="score-badge" :class="badgeClass(ticket.score_pct)"
                         x-text="ticket.score_pct + '%'"></span>
                 </div>
                 <div class="fw-semibold small mt-1" x-text="ticket.title"></div>
-                <div class="text-muted" style="font-size:11px;"
+                <div class="text-muted" style="font-size:12px;"
                      x-text="ticket.preview"></div>
               </div>
             </template>
@@ -184,18 +184,18 @@
                    @click="selectedTicket = ticket">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start;">
                   <div>
-                    <div class="text-muted fw-semibold" style="font-size:11px;">
+                    <div class="text-muted fw-semibold" style="font-size:12px;">
                       #<span x-text="ticket.ticket_nr"></span>
                     </div>
                     <span class="px-1 rounded text-white"
-                          style="font-size:10px; background:var(--testex-blue);"
+                          style="font-size:12px; background:var(--testex-blue);"
                           x-text="ticket.queue"></span>
                   </div>
                   <span class="score-badge" :class="badgeClass(ticket.score_pct)"
                         x-text="ticket.score_pct + '%'"></span>
                 </div>
                 <div class="fw-semibold small mt-1" x-text="ticket.title"></div>
-                <div class="text-muted" style="font-size:11px;"
+                <div class="text-muted" style="font-size:12px;"
                      x-text="ticket.preview"></div>
               </div>
             </template>
@@ -205,7 +205,7 @@
 
         <!-- Footer: Anzahl Treffer -->
         <div class="border-top px-2 py-1 text-muted flex-shrink-0"
-             style="font-size:11px; background:white;"
+             style="font-size:12px; background:white;"
              x-show="!loading && totalMatches > 0">
           Showing top 3 of <span x-text="totalMatches"></span> results
           · Threshold: ≥ <span x-text="thresholdPct"></span>%
@@ -241,7 +241,7 @@
             <!-- Zeile 2: Metadaten -->
             <div style="display:flex; flex-wrap:wrap; gap:1.5rem; font-size:12px; margin-bottom:10px;">
               <span>Ticket #: <strong x-text="selectedTicket?.ticket_nr"></strong></span>
-              <span>Created by: <strong x-text="selectedTicket?.created_by ?? '–'"></strong></span>
+              <span>Created by (ID): <strong x-text="selectedTicket?.created_by ?? '–'"></strong></span>
               <span>Created on: <strong x-text="selectedTicket?.created_on"></strong></span>
               <span>Queue: <strong x-text="selectedTicket?.queue ?? '–'"></strong></span>
               <span>Branch: <strong x-text="selectedTicket?.branch ?? '–'"></strong></span>
@@ -256,7 +256,15 @@
 
           <!-- Ticket-Inhalt -->
           <div class="p-3 bg-white m-2 rounded shadow-sm">
-            <p class="ticket-body mb-0" x-text="selectedTicket?.combined_text"></p>
+            <!-- KI HINWEIS: Dieser Zusatz wurde mit KI erstellt und reinkopiert. -->
+            <!-- Teilt combined_text per splitArticles() in einzelne Blöcke auf. -->
+            <!-- Jeder Block wird mit einem Trenner (<hr>) und dem Header fett dargestellt. -->
+            <template x-for="(block, index) in splitArticles(selectedTicket?.combined_text)" :key="index">
+              <div>
+                <hr x-show="index > 0" class="article-divider">
+                <p class="ticket-body mb-0" x-text="block"></p>
+              </div>
+            </template>
           </div>
 
         </div>

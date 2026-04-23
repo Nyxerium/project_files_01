@@ -13,10 +13,18 @@
 import os
 import json
 import random
+from pathlib import Path
+from dotenv import load_dotenv
 
-BASE = "/home/mathias/Base/Pipeline"
+# .env im Projektroot laden (3 Ebenen hoch)
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+load_dotenv(PROJECT_ROOT / ".env")
 
-with open(BASE + "/data/tickets_clean.json", encoding="utf-8") as f:
+# Gleicher Output-Ordner wie step1_extract.py — liest dessen Ergebnis ein.
+BASE = Path(os.environ.get("PIPELINE_OUTPUT_DIR") or Path(__file__).resolve().parent / "output").resolve()
+(BASE / "data").mkdir(parents=True, exist_ok=True)
+
+with open(BASE / "data" / "tickets_clean.json", encoding="utf-8") as f:
     daten = json.load(f)
 
 alle_tickets = daten["tickets"]
@@ -64,7 +72,7 @@ output = {
     "tickets":    pool,
 }
 
-out_path = BASE + "/data/validation_pool.json"
+out_path = str(BASE / "data" / "validation_pool.json")
 with open(out_path, "w", encoding="utf-8") as f:
     json.dump(output, f, ensure_ascii=False, indent=2)
 

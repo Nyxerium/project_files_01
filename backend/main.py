@@ -3,6 +3,9 @@ from pathlib import Path
 from fastapi import FastAPI, Depends, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import JSONResponse, RedirectResponse
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
 from config import LOG_LEVEL, LOG_FILE, MSG_UNEXPECTED
 from auth import authenticate_user, create_access_token, get_current_user, LoginRequest, LoginResponse
 from search import perform_search, SearchRequest, SearchResponse
@@ -33,6 +36,28 @@ app = FastAPI(
 	version="1.0.0"
 )
 
+# === Rate Limiter ===
+# Schützt /api/auth/login vor Brute-Force: 10 Versuche pro Minute pro IP.
+limiter = Limiter(key_func=get_remote_address)
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
+
+# CSP-Header: sagt dem Browser welche Quellen erlaubt sind (Schutz gegen XSS).
+# Bootstrap + Alpine.js kommen vom jsdelivr CDN, alles andere nur vom eigenen Server.
+@app.middleware("http")
+async def add_csp_header(request: Request, call_next):
+	response = await call_next(request)
+	response.headers["Content-Security-Policy"] = (
+		"default-src 'self'; "
+		"script-src 'self' 'unsafe-eval' https://cdn.jsdelivr.net; "
+		"style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; "
+		"img-src 'self' data:; "
+		"connect-src 'self'; "
+		"frame-ancestors 'none'"
+	)
+	return response
+
 logger.info("Backend starting - log level %s", LOG_LEVEL)
 
 
@@ -41,9 +66,11 @@ logger.info("Backend starting - log level %s", LOG_LEVEL)
 responses={
     401: {"description": "Invalid credentials"},
     403: {"description": "Account not authorized"},
+    429: {"description": "Too many login attempts"},
 })
-def login(request: LoginRequest):
-	user = authenticate_user(request.username, request.password)
+@limiter.limit("10/minute")
+def login(request: Request, body: LoginRequest):
+	user = authenticate_user(body.username, body.password)
 	token = create_access_token(user["username"], user["role"])
 	return LoginResponse(token=token, username=user["username"], role=user["role"])
 

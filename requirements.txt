@@ -1,9 +1,20 @@
+# Backend
 fastapi
 uvicorn[standard]
+pydantic
 python-jose[cryptography]
 python-dotenv
 psycopg[binary]
 pgvector
 ollama
+slowapi
+
+# Tests
 pytest
 httpx
+
+# Pipeline- und Evaluations-Scripts
+mysql-connector-python
+psycopg2-binary
+numpy
+requests

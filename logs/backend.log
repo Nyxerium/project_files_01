@@ -505,3 +505,430 @@ HINT:  No operator matches the given name and argument types. You might need to 
 2026-04-22 17:36:52 | INFO | main | Search request from user='agent_mueller', query_length=94
 2026-04-22 17:36:52 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
 2026-04-22 17:36:52 | INFO | search | Search returned 18 matches (3 top, 15 more)
+2026-04-23 07:48:57 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 07:55:00 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 07:55:27 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 07:57:02 | INFO | main | Search request from user='agent_mueller', query_length=9
+2026-04-23 07:57:04 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 07:57:04 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 07:58:13 | INFO | main | Search request from user='agent_mueller', query_length=9
+2026-04-23 07:58:13 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 07:58:13 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 08:01:22 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 08:01:35 | INFO | main | Search request from user='agent_mueller', query_length=28
+2026-04-23 08:01:35 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 08:01:36 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 08:22:40 | INFO | main | Search request from user='agent_mueller', query_length=28
+2026-04-23 08:22:41 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 08:22:41 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 08:25:47 | INFO | main | Search request from user='agent_mueller', query_length=28
+2026-04-23 08:25:47 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 08:25:47 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 08:30:38 | INFO | main | Search request from user='agent_mueller', query_length=28
+2026-04-23 08:30:38 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 08:30:38 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 09:25:49 | INFO | main | Search request from user='agent_mueller', query_length=28
+2026-04-23 09:25:51 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 09:25:51 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:04:38 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 10:04:45 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 10:04:55 | INFO | main | Search request from user='agent_mueller', query_length=17
+2026-04-23 10:04:56 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:04:56 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:05:00 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 10:05:10 | INFO | main | Search request from user='agent_mueller', query_length=13
+2026-04-23 10:05:11 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:05:11 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:05:13 | INFO | main | Search request from user='agent_mueller', query_length=38
+2026-04-23 10:05:13 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:05:13 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:05:42 | WARNING | auth | Login failed for username='denise.vlach@testex.com'
+2026-04-23 10:06:02 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 10:06:03 | INFO | main | Search request from user='agent_mueller', query_length=19
+2026-04-23 10:06:03 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:06:03 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:06:16 | INFO | main | Search request from user='agent_mueller', query_length=13
+2026-04-23 10:06:17 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:06:17 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:06:22 | INFO | main | Search request from user='agent_mueller', query_length=21
+2026-04-23 10:06:22 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:06:22 | INFO | search | Search returned 19 matches (3 top, 16 more)
+2026-04-23 10:06:29 | INFO | main | Search request from user='agent_mueller', query_length=23
+2026-04-23 10:06:30 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:06:30 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:06:40 | INFO | main | Search request from user='agent_mueller', query_length=63
+2026-04-23 10:06:40 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:06:40 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:06:42 | INFO | main | Search request from user='agent_mueller', query_length=29
+2026-04-23 10:06:42 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:06:42 | INFO | search | Search returned 18 matches (3 top, 15 more)
+2026-04-23 10:06:54 | INFO | main | Search request from user='agent_mueller', query_length=17
+2026-04-23 10:06:55 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:06:55 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:07:35 | INFO | main | Search request from user='agent_mueller', query_length=45
+2026-04-23 10:07:35 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:07:35 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:07:47 | INFO | main | Search request from user='agent_mueller', query_length=31
+2026-04-23 10:07:48 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:07:48 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:08:19 | INFO | main | Search request from user='agent_mueller', query_length=7
+2026-04-23 10:08:19 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:08:19 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:08:32 | WARNING | auth | Login failed for username='agent_keller'
+2026-04-23 10:08:33 | INFO | main | Search request from user='agent_mueller', query_length=11
+2026-04-23 10:08:33 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:08:33 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:09:28 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 10:10:24 | INFO | main | Search request from user='agent_mueller', query_length=28
+2026-04-23 10:10:24 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:10:24 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:11:04 | INFO | main | Search request from user='agent_mueller', query_length=24
+2026-04-23 10:11:04 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:11:04 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:11:15 | INFO | main | Search request from user='agent_mueller', query_length=21
+2026-04-23 10:11:16 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:11:16 | INFO | search | No match - best similarity 54% below threshold 55%
+2026-04-23 10:11:16 | INFO | main | Search request from user='agent_mueller', query_length=28
+2026-04-23 10:11:16 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:11:16 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:11:26 | INFO | main | Search request from user='agent_mueller', query_length=21
+2026-04-23 10:11:26 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:11:26 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:11:28 | INFO | main | Search request from user='agent_mueller', query_length=24
+2026-04-23 10:11:28 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:11:28 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:11:30 | INFO | main | Search request from user='agent_mueller', query_length=28
+2026-04-23 10:11:30 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:11:30 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:14:07 | INFO | main | Search request from user='agent_mueller', query_length=9
+2026-04-23 10:14:08 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:14:08 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:14:37 | INFO | main | Search request from user='agent_mueller', query_length=20
+2026-04-23 10:14:37 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:14:37 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:15:04 | INFO | main | Search request from user='agent_mueller', query_length=21
+2026-04-23 10:15:04 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:15:04 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:15:25 | INFO | main | Search request from user='agent_mueller', query_length=21
+2026-04-23 10:15:25 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:15:25 | INFO | search | Search returned 34 matches (3 top, 31 more)
+2026-04-23 10:15:43 | INFO | main | Search request from user='agent_mueller', query_length=15
+2026-04-23 10:15:43 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:15:43 | INFO | search | No match - best similarity 51% below threshold 55%
+2026-04-23 10:18:28 | INFO | main | Search request from user='agent_mueller', query_length=17
+2026-04-23 10:18:28 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:18:28 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:18:33 | WARNING | auth | Login failed for username='viviane'
+2026-04-23 10:18:44 | WARNING | auth | Login failed for username='agent_mueller'
+2026-04-23 10:18:59 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 10:19:18 | INFO | main | Search request from user='agent_mueller', query_length=29
+2026-04-23 10:19:18 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:19:18 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:21:13 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 10:21:39 | INFO | main | Search request from user='agent_mueller', query_length=55
+2026-04-23 10:21:39 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:21:39 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:32:22 | INFO | main | Search request from user='agent_mueller', query_length=178
+2026-04-23 10:32:24 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:32:24 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 10:32:36 | INFO | main | Search request from user='agent_mueller', query_length=46
+2026-04-23 10:32:36 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 10:32:36 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 11:05:39 | INFO | main | Search request from user='agent_mueller', query_length=56
+2026-04-23 11:05:40 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:05:40 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 11:08:37 | INFO | main | Search request from user='agent_mueller', query_length=25
+2026-04-23 11:08:37 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:08:37 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 11:11:34 | INFO | main | Search request from user='agent_mueller', query_length=9
+2026-04-23 11:11:35 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:11:35 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 11:18:25 | INFO | main | Search request from user='agent_mueller', query_length=18
+2026-04-23 11:18:27 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:18:27 | INFO | search | No match - best similarity 53% below threshold 55%
+2026-04-23 11:18:35 | INFO | main | Search request from user='agent_mueller', query_length=39
+2026-04-23 11:18:36 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:18:36 | INFO | search | Search returned 13 matches (3 top, 10 more)
+2026-04-23 11:25:04 | INFO | main | Search request from user='agent_mueller', query_length=31
+2026-04-23 11:25:06 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:25:06 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 11:26:01 | INFO | main | Search request from user='agent_mueller', query_length=36
+2026-04-23 11:26:01 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:26:01 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 11:31:20 | INFO | main | Search request from user='agent_mueller', query_length=36
+2026-04-23 11:31:22 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:31:22 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 11:35:02 | INFO | main | Search request from user='agent_mueller', query_length=141
+2026-04-23 11:35:03 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:35:03 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 11:35:48 | INFO | main | Search request from user='agent_mueller', query_length=6
+2026-04-23 11:35:48 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:35:48 | INFO | search | No match - best similarity 46% below threshold 55%
+2026-04-23 11:35:52 | INFO | main | Search request from user='agent_mueller', query_length=16
+2026-04-23 11:35:53 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:35:53 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 11:36:08 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 11:36:14 | INFO | main | Search request from user='agent_mueller', query_length=16
+2026-04-23 11:36:14 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:36:14 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 11:38:12 | INFO | main | Backend starting - log level INFO
+2026-04-23 11:38:12 | INFO | main | Backend ready - serving on port 8000, docs at /docs
+2026-04-23 11:38:27 | INFO | main | Search request from user='agent_mueller', query_length=66
+2026-04-23 11:38:27 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:38:27 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 11:43:57 | INFO | main | Search request from user='agent_mueller', query_length=28
+2026-04-23 11:43:57 | INFO | main | Search request from user='agent_mueller', query_length=28
+2026-04-23 11:43:58 | INFO | main | Search request from user='agent_mueller', query_length=28
+2026-04-23 11:43:58 | INFO | main | Search request from user='agent_mueller', query_length=28
+2026-04-23 11:43:59 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:43:59 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:43:59 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:43:59 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 11:43:59 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 11:43:59 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 11:43:59 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 11:43:59 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 12:00:09 | INFO | main | Search request from user='agent_mueller', query_length=34
+2026-04-23 12:00:10 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 12:00:10 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 12:01:51 | INFO | main | Search request from user='agent_mueller', query_length=3
+2026-04-23 12:01:51 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 12:01:51 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 12:02:08 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 12:02:12 | INFO | main | Search request from user='agent_mueller', query_length=3
+2026-04-23 12:02:12 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 12:02:12 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 12:02:22 | INFO | main | Search request from user='agent_mueller', query_length=3
+2026-04-23 12:02:22 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 12:02:22 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 12:02:31 | INFO | main | Search request from user='agent_mueller', query_length=8
+2026-04-23 12:02:31 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 12:02:31 | INFO | search | Search returned 36 matches (3 top, 33 more)
+2026-04-23 12:05:42 | INFO | main | Backend starting - log level INFO
+2026-04-23 12:05:42 | INFO | main | Backend ready - serving on port 8000, docs at /docs
+2026-04-23 12:05:52 | WARNING | auth | Token decode failed: Signature verification failed.
+2026-04-23 12:06:04 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 12:06:10 | INFO | main | Search request from user='agent_mueller', query_length=20
+2026-04-23 12:06:10 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 12:06:10 | INFO | search | Search returned 100 matches (3 top, 97 more)
+2026-04-23 12:09:54 | INFO | main | Search request from user='agent_mueller', query_length=3
+2026-04-23 12:09:55 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 12:09:55 | INFO | search | No match - best similarity 52% below threshold 55%
+2026-04-23 12:09:57 | INFO | main | Search request from user='agent_mueller', query_length=9
+2026-04-23 12:09:57 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 12:09:57 | INFO | search | Search returned 100 matches (3 top, 97 more)
+2026-04-23 13:22:42 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 13:23:21 | INFO | main | Backend starting - log level INFO
+2026-04-23 13:23:21 | INFO | main | Backend ready - serving on port 8000, docs at /docs
+2026-04-23 13:24:39 | INFO | main | Backend starting - log level INFO
+2026-04-23 13:24:39 | INFO | main | Backend ready - serving on port 8000, docs at /docs
+2026-04-23 13:28:45 | INFO | main | Backend starting - log level INFO
+2026-04-23 13:28:45 | INFO | main | Backend ready - serving on port 8000, docs at /docs
+2026-04-23 13:28:59 | WARNING | auth | Login failed for username='agent_mueller'
+2026-04-23 13:29:04 | INFO | auth | Login success for username='agent_keller', role='agent'
+2026-04-23 13:30:49 | INFO | main | Search request from user='agent_keller', query_length=30
+2026-04-23 13:30:51 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:30:51 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:31:50 | INFO | main | Search request from user='agent_keller', query_length=30
+2026-04-23 13:31:50 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:31:50 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:32:09 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:32:10 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:32:10 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:32:12 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:32:12 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:32:12 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:32:13 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:32:13 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:32:13 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:00 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:00 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:00 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:00 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:01 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:01 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:01 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:02 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:02 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:02 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:03 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:03 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:05 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:06 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:06 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:06 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:07 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:07 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:07 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:08 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:08 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:08 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:09 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:09 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:11 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:12 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:12 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:12 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:13 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:13 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:13 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:13 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:13 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:14 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:14 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:14 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:15 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:15 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:15 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:16 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:16 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:16 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:16 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:17 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:17 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:17 | INFO | main | Search request from user='agent_keller', query_length=644
+2026-04-23 13:33:17 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:17 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:21 | INFO | main | Search request from user='agent_keller', query_length=647
+2026-04-23 13:33:22 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:22 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:46 | INFO | main | Search request from user='agent_keller', query_length=24
+2026-04-23 13:33:46 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:46 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:55 | INFO | main | Search request from user='agent_keller', query_length=28
+2026-04-23 13:33:55 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:55 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:33:59 | INFO | main | Search request from user='agent_keller', query_length=28
+2026-04-23 13:33:59 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:33:59 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:34:01 | INFO | main | Search request from user='agent_keller', query_length=29
+2026-04-23 13:34:02 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:34:02 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:34:08 | INFO | main | Search request from user='agent_keller', query_length=28
+2026-04-23 13:34:08 | INFO | httpx | HTTP Request: POST http://localhost:11434/api/embed "HTTP/1.1 200 OK"
+2026-04-23 13:34:08 | INFO | search | Search returned 50 matches (3 top, 47 more)
+2026-04-23 13:46:14 | INFO | main | Backend starting - log level INFO
+2026-04-23 13:46:14 | INFO | main | Backend ready - serving on port 8000, docs at /docs
+2026-04-23 13:46:14 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 13:46:14 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-04-23 13:46:14 | WARNING | auth | Login failed for username='agent_mueller'
+2026-04-23 13:46:14 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 401 Unauthorized"
+2026-04-23 13:46:14 | WARNING | auth | Login failed for username='ghost_user'
+2026-04-23 13:46:14 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 401 Unauthorized"
+2026-04-23 13:46:14 | WARNING | auth | User 'viewer_schmidt' has role 'viewer' - not authorized
+2026-04-23 13:46:14 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+2026-04-23 13:46:14 | INFO | main | Search request from user='agent_test', query_length=22
+2026-04-23 13:46:14 | INFO | search | Search returned 3 matches (3 top, 0 more)
+2026-04-23 13:46:14 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 200 OK"
+2026-04-23 13:46:14 | INFO | main | Search request from user='agent_test', query_length=18
+2026-04-23 13:46:14 | INFO | search | No match - best similarity 50% below threshold 55%
+2026-04-23 13:46:14 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 200 OK"
+2026-04-23 13:46:14 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 422 Unprocessable Entity"
+2026-04-23 13:46:14 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 422 Unprocessable Entity"
+2026-04-23 13:46:14 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 401 Unauthorized"
+2026-04-23 13:46:14 | INFO | main | Search request from user='agent_test', query_length=4
+2026-04-23 13:46:14 | ERROR | search | Ollama call failed: Connection refused
+2026-04-23 13:46:14 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 503 Service Unavailable"
+2026-04-23 13:46:14 | INFO | main | Search request from user='agent_test', query_length=4
+2026-04-23 13:46:14 | ERROR | search | Database query failed: Connection refused
+2026-04-23 13:46:14 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 503 Service Unavailable"
+2026-04-23 14:02:00 | INFO | main | Backend starting - log level INFO
+2026-04-23 14:02:00 | INFO | main | Backend ready - serving on port 8000, docs at /docs
+2026-04-23 14:02:00 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 14:02:00 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-04-23 14:02:00 | WARNING | auth | Login failed for username='agent_mueller'
+2026-04-23 14:02:00 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 401 Unauthorized"
+2026-04-23 14:02:00 | WARNING | auth | Login failed for username='ghost_user'
+2026-04-23 14:02:00 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 401 Unauthorized"
+2026-04-23 14:02:00 | WARNING | auth | User 'viewer_schmidt' has role 'viewer' - not authorized
+2026-04-23 14:02:00 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+2026-04-23 14:02:00 | INFO | main | Search request from user='agent_test', query_length=22
+2026-04-23 14:02:00 | INFO | search | Search returned 3 matches (3 top, 0 more)
+2026-04-23 14:02:00 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 200 OK"
+2026-04-23 14:02:00 | INFO | main | Search request from user='agent_test', query_length=18
+2026-04-23 14:02:00 | INFO | search | No match - best similarity 50% below threshold 55%
+2026-04-23 14:02:00 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 200 OK"
+2026-04-23 14:02:00 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 422 Unprocessable Entity"
+2026-04-23 14:02:00 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 422 Unprocessable Entity"
+2026-04-23 14:02:00 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 401 Unauthorized"
+2026-04-23 14:02:00 | INFO | main | Search request from user='agent_test', query_length=4
+2026-04-23 14:02:00 | ERROR | search | Ollama call failed: Connection refused
+2026-04-23 14:02:00 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 503 Service Unavailable"
+2026-04-23 14:02:00 | INFO | main | Search request from user='agent_test', query_length=4
+2026-04-23 14:02:00 | ERROR | search | Database query failed: Connection refused
+2026-04-23 14:02:00 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 503 Service Unavailable"
+2026-04-23 14:32:52 | INFO | main | Backend starting - log level INFO
+2026-04-23 14:32:52 | INFO | main | Backend ready - serving on port 8000, docs at /docs
+2026-04-23 14:32:52 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 14:32:52 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-04-23 14:32:52 | WARNING | auth | Login failed for username='agent_mueller'
+2026-04-23 14:32:52 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 401 Unauthorized"
+2026-04-23 14:32:52 | WARNING | auth | Login failed for username='ghost_user'
+2026-04-23 14:32:52 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 401 Unauthorized"
+2026-04-23 14:32:52 | WARNING | auth | User 'viewer_schmidt' has role 'viewer' - not authorized
+2026-04-23 14:32:52 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+2026-04-23 14:32:52 | INFO | main | Search request from user='agent_test', query_length=22
+2026-04-23 14:32:52 | INFO | search | Search returned 3 matches (3 top, 0 more)
+2026-04-23 14:32:52 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 200 OK"
+2026-04-23 14:32:52 | INFO | main | Search request from user='agent_test', query_length=18
+2026-04-23 14:32:52 | INFO | search | No match - best similarity 50% below threshold 55%
+2026-04-23 14:32:52 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 200 OK"
+2026-04-23 14:32:52 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 422 Unprocessable Entity"
+2026-04-23 14:32:52 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 422 Unprocessable Entity"
+2026-04-23 14:32:52 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 401 Unauthorized"
+2026-04-23 14:32:52 | INFO | main | Search request from user='agent_test', query_length=4
+2026-04-23 14:32:52 | ERROR | search | Ollama call failed: Connection refused
+2026-04-23 14:32:52 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 503 Service Unavailable"
+2026-04-23 14:32:52 | INFO | main | Search request from user='agent_test', query_length=4
+2026-04-23 14:32:52 | ERROR | search | Database query failed: Connection refused
+2026-04-23 14:32:52 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 503 Service Unavailable"
+2026-04-23 14:44:31 | INFO | main | Backend starting - log level INFO
+2026-04-23 14:44:31 | INFO | main | Backend ready - serving on port 8000, docs at /docs
+2026-04-23 14:44:31 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 14:44:31 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-04-23 14:44:31 | WARNING | auth | Login failed for username='agent_mueller'
+2026-04-23 14:44:31 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 401 Unauthorized"
+2026-04-23 14:44:31 | WARNING | auth | Login failed for username='ghost_user'
+2026-04-23 14:44:31 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 401 Unauthorized"
+2026-04-23 14:44:31 | WARNING | auth | User 'viewer_schmidt' has role 'viewer' - not authorized
+2026-04-23 14:44:31 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+2026-04-23 14:44:31 | INFO | main | Search request from user='agent_test', query_length=22
+2026-04-23 14:44:31 | INFO | search | Search returned 3 matches (3 top, 0 more)
+2026-04-23 14:44:31 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 200 OK"
+2026-04-23 14:44:31 | INFO | main | Search request from user='agent_test', query_length=18
+2026-04-23 14:44:31 | INFO | search | No match - best similarity 50% below threshold 55%
+2026-04-23 14:44:31 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 200 OK"
+2026-04-23 14:44:31 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 422 Unprocessable Entity"
+2026-04-23 14:44:31 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 422 Unprocessable Entity"
+2026-04-23 14:44:31 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 401 Unauthorized"
+2026-04-23 14:44:31 | INFO | main | Search request from user='agent_test', query_length=4
+2026-04-23 14:44:31 | ERROR | search | Ollama call failed: Connection refused
+2026-04-23 14:44:31 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 503 Service Unavailable"
+2026-04-23 14:44:31 | INFO | main | Search request from user='agent_test', query_length=4
+2026-04-23 14:44:31 | ERROR | search | Database query failed: Connection refused
+2026-04-23 14:44:31 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 503 Service Unavailable"
+2026-04-23 15:08:28 | INFO | main | Backend starting - log level INFO
+2026-04-23 15:08:28 | INFO | main | Backend ready - serving on port 8000, docs at /docs
+2026-04-23 15:08:28 | INFO | auth | Login success for username='agent_mueller', role='agent'
+2026-04-23 15:08:28 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-04-23 15:08:28 | WARNING | auth | Login failed for username='agent_mueller'
+2026-04-23 15:08:28 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 401 Unauthorized"
+2026-04-23 15:08:28 | WARNING | auth | Login failed for username='ghost_user'
+2026-04-23 15:08:28 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 401 Unauthorized"
+2026-04-23 15:08:28 | WARNING | auth | User 'viewer_schmidt' has role 'viewer' - not authorized
+2026-04-23 15:08:28 | INFO | httpx | HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+2026-04-23 15:08:28 | INFO | main | Search request from user='agent_test', query_length=22
+2026-04-23 15:08:28 | INFO | search | Search returned 3 matches (3 top, 0 more)
+2026-04-23 15:08:28 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 200 OK"
+2026-04-23 15:08:28 | INFO | main | Search request from user='agent_test', query_length=18
+2026-04-23 15:08:28 | INFO | search | No match - best similarity 50% below threshold 55%
+2026-04-23 15:08:28 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 200 OK"
+2026-04-23 15:08:28 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 422 Unprocessable Entity"
+2026-04-23 15:08:28 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 422 Unprocessable Entity"
+2026-04-23 15:08:28 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 401 Unauthorized"
+2026-04-23 15:08:28 | INFO | main | Search request from user='agent_test', query_length=4
+2026-04-23 15:08:28 | ERROR | search | Ollama call failed: Connection refused
+2026-04-23 15:08:28 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 503 Service Unavailable"
+2026-04-23 15:08:28 | INFO | main | Search request from user='agent_test', query_length=4
+2026-04-23 15:08:28 | ERROR | search | Database query failed: Connection refused
+2026-04-23 15:08:28 | INFO | httpx | HTTP Request: POST http://testserver/api/search "HTTP/1.1 503 Service Unavailable"

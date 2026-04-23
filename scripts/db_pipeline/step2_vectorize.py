@@ -12,14 +12,22 @@
 import os
 import json
 import time
+from pathlib import Path
 from datetime import datetime
 from dotenv import load_dotenv
 import psycopg2
 from psycopg2.extras import execute_values
 import ollama
 
-BASE = "/home/mathias/Base/Pipeline"
-load_dotenv(BASE + "/.env")
+# .env im Projektroot (3 Ebenen hoch) — gemeinsame Config fuer Backend und Scripts.
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+load_dotenv(PROJECT_ROOT / ".env")
+
+# Output-Ordner aus .env ODER Default: "output" neben dem Script.
+BASE = Path(os.environ.get("PIPELINE_OUTPUT_DIR") or Path(__file__).resolve().parent / "output").resolve()
+(BASE / "data").mkdir(parents=True, exist_ok=True)
+(BASE / "results").mkdir(parents=True, exist_ok=True)
+(BASE / "docs").mkdir(parents=True, exist_ok=True)
 
 pg_config = {
     "host":     os.environ["PG_HOST"],
@@ -34,14 +42,14 @@ BATCH_SIZE = 16
 
 # ─── Validation Pool laden ─────────────────────────────────────────────────
 
-with open(BASE + "/data/validation_pool.json", encoding="utf-8") as f:
+with open(str(BASE / "data" / "validation_pool.json"), encoding="utf-8") as f:
     pool_data = json.load(f)
 EXCLUDED_IDS = set(pool_data["ticket_ids"])
 print("Validation Pool:", len(EXCLUDED_IDS), "Tickets (werden uebersprungen)")
 
 # ─── Input einlesen ───────────────────────────────────────────────────────
 
-with open(BASE + "/data/tickets_clean.json", encoding="utf-8") as f:
+with open(str(BASE / "data" / "tickets_clean.json"), encoding="utf-8") as f:
     tickets = json.load(f)["tickets"]
 print("Tickets im clean-File:", len(tickets))
 
@@ -152,7 +160,7 @@ for i in range(0, len(zu_verarbeiten), BATCH_SIZE):
     except Exception as e:
         stats["errors"] += len(batch)
         ts = datetime.now().isoformat(timespec="seconds")
-        with open(BASE + "/docs/findings.txt", "a", encoding="utf-8") as f:
+        with open(str(BASE / "docs" / "findings.txt"), "a", encoding="utf-8") as f:
             f.write("[" + ts + "] [ERROR] Batch fehlgeschlagen bei index "
                     + str(i) + " (" + str(len(batch)) + " tickets): " + str(e) + "\n")
 
@@ -238,7 +246,7 @@ s2_stats = {
     "timestamp":                 datetime.now().isoformat(timespec="seconds"),
 }
 
-with open(BASE + "/results/s2_stats.json", "w", encoding="utf-8") as f:
+with open(str(BASE / "results" / "s2_stats.json"), "w", encoding="utf-8") as f:
     json.dump(s2_stats, f, indent=2, ensure_ascii=False)
 
 print("\n→ results/s2_stats.json geschrieben")

@@ -9,7 +9,7 @@
   --testex-orange:  #DA9A22;   /* Sekundär */
   --testex-fuchsia: #BF0050;   /* Sekundär — reserviert */
   --testex-magenta: #7B0077;   /* Sekundär — reserviert */
-  --font-main: "Arial Unicode MS", Arial, Helvetica, sans-serif;
+  --font-main: Arial, Helvetica, sans-serif;
   /* Layout */
   --navbar-height:  48px;
   --panel-left-min: 380px;
@@ -26,7 +26,7 @@ body {
   font-family: var(--font-main);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* Split-View Grid: linkes Panel (25% des Fensters, min 280px) + rechtes Panel (Rest) */
@@ -95,12 +95,16 @@ body {
 /* Score Badge */
 .score-badge   { font-size: 12px; font-weight: 700; padding: 2px 9px;
                  border-radius: 12px; color: white; white-space: nowrap; }
-.score-fuchsia { background: #BF0050; }                    /* 75–100% */
-.score-yellow  { background: #C8A800; }                    /* 71–74%  */
-.score-grey    { background: #888888; }                    /* 55–70%  */
+.score-fuchsia { background: #67B346; }                    /* für 75–100% */
+.score-yellow  { background: #C8A800; }                    /* für 71–74%  */
+.score-grey    { background: #888888; }                    /* für 55–70%  */
 
 /* Ticket-Inhalt: pre-wrap für combined_text */
 .ticket-body { white-space: pre-wrap; font-size: 13px; }
+
+/* KI HINWEIS: Dieser Zusatz wurde mit KI erstellt und reinkopiert. */
+/* Trennlinie zwischen einzelnen Article-Blöcken im Ticket-Body */
+.article-divider { border: none; border-top: 2px solid #1A1A1A; margin: 0.75rem 0; }
 
 /* Loading Animation: css-loaders.com/moving/#l4 */
 .loader {
@@ -126,6 +130,10 @@ body {
   70%  { background-position: 0 100%,     66.6% 0    }
   100% { background-position: 33.4% 100%, 66.6% 100% }
 }
+
+/* Tabs im Split-View */
+.sth-tab { color: #000; }
+.sth-tab.active { color: var(--testex-blue) !important; }
 
 /* Nav Placeholder (Settings/User — PoC deaktiviert) */
 .nav-placeholder { opacity: 0.4; cursor: not-allowed; }

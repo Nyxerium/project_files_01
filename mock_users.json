@@ -1,5 +1,5 @@
 {
-	"agent_mueller": { "password": "agent123", "role": "agent" },
-	"agent_chen":    { "password": "agent123", "role": "agent" },
+	"agent_keller": { "password": "agent123", "role": "agent" },
+	"agent_meier":    { "password": "agent123", "role": "agent" },
 	"viewer_schmidt": { "password": "viewer123", "role": "viewer" }
 }
